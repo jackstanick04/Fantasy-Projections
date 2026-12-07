@@ -1,8 +1,8 @@
 # Fantasy-Projections
 
 CSCI 3345 course project: predicting next-season PPR fantasy points per game for
-RBs, WRs and TEs from the previous season's per-game stats, and comparing
-simple learned models against naive baselines.
+RBs, WRs and TEs from the prior season's per-game stats and comparing
+simple learned models to naive baselines.
 
 ## Setup
 
@@ -16,19 +16,19 @@ recorded in `results/run_info.json`.
 
 ## Data
 
-Season-level player stats from [nflverse](https://github.com/nflverse/nflverse-data/releases/tag/player_stats)
+Season-level player stats are from [nflverse](https://github.com/nflverse/nflverse-data/releases/tag/player_stats)
 (`player_stats_season_<year>.csv`, 2005–2024, regular season only). The raw files
 are committed in `data/raw/`; `src/data_import.py` downloads any season that is
 missing.
 
 **Dataset definition** (`src/build_data.py`):
-- Target seasons 2006–2024, positions RB/WR/TE. A row is player *p* in season *t*.
-- Kept only if the player played ≥12 games in both *t* and *t−1* (this also excludes rookies).
-- Features: season *t−1* per-game rushing yards, rushing TDs, carries, targets,
-  receptions, receiving yards, receiving TDs, plus target share. Optionally a
+- Target seasons are 2006–2024, positions are RB/WR/TE. A row is player *p* in season *t*.
+- Data is only kept if a player played ≥12 games in both *t* and *t−1* (this also excludes rookies).
+- Features: season *t−1* rushing yards per game, rushing TDs, carries, targets,
+  receptions, receiving yards, receiving TDs, and target share. Optionally a
   position one-hot (RB, TE; WR is the reference).
 - Target: PPR points per game in season *t* (`fantasy_points_ppr / games`).
-- 2,217 rows. Primary split: a random 80/10/10 **row** split (seed 0) → 1,773 / 222 / 222.
+- 2,217 total rows. Primary split: a random 80/10/10 **row** split (seed 0) → 1,773 / 222 / 222.
   (It is not stratified by season.)
 
 ## Reproducing the results
@@ -40,7 +40,7 @@ python3 run_experiments.py            # everything, from raw data (about 3 minut
 python3 run_experiments.py --figures  # only redraw figures from the saved CSVs
 ```
 
-This runs, in order:
+This runs in order:
 
 | Step | Script | Produces |
 |---|---|---|
@@ -50,26 +50,26 @@ This runs, in order:
 | 4 | `src/experiments.py` | everything else in `results/` |
 | 5 | `src/figures.py` | `figures/` |
 
-All randomness is seeded (`SEED = 0`); two consecutive runs produce byte-identical outputs.
+All randomness is seeded (`SEED = 0`). Two consecutive runs produce byte-identical outputs.
 
 ## Methods in brief
 
-- **Baselines:** last season's PPG, and the mean of the last 1–3 available seasons with ≥12 games.
+- **Baselines:** predicting last season's PPG again, and predicting the mean of the last 1–3 available seasons with ≥12 games.
 - **Models** (`src/models.py`): linear regression, ridge, `HistGradientBoostingRegressor`,
-  random forest, each with and without the position one-hot. Linear models use
+  random forest, each one with and without the position one-hot. Linear models use
   standardized features. Models are fit on train only.
 - **Tuning protocol:** every hyperparameter (small grids in `src/models.py`) and every
   "best model" choice is made by **validation** RMSE. The test split is only scored
-  for the resulting configurations. `results/tables/tuning_log.csv` lists every config tried.
+  for the resulting configurations. `results/tables/tuning_log.csv` lists every config that was tried.
 - **Metrics** (`src/evaluation.py`): RMSE (primary), MAE, bias = mean(pred − actual)
-  (positive means overprediction), all in PPR points per game.
+  (positive means overprediction). All metrics are in PPR points per game.
 - **Robustness:** paired bootstrap (2,000 resamples of test rows) for RMSE and for
   ΔRMSE vs. the 3-year average; the whole tune-and-test comparison repeated over 10
   random split seeds (0–9; seed 0 is the primary split); a temporal holdout
   (train 2006–2019, val 2020–2021, test 2022–2024) next to the random split.
 - **Ablations:** the best linear and best tree model (picked on validation) are retrained
   and retuned with target share and/or carries removed, and with rushing-only and
-  receiving-only feature groups. The position setting is held fixed.
+  receiving-only feature groups. The position setting stays fixed.
 
 ## Output files
 
@@ -133,5 +133,5 @@ the temporal holdout, and the pooled 10-seed test rows. `figures.py` reads these
 AI tools (Claude Code) helped write the experiment code in this repository:
 `src/models.py`, `src/evaluation.py`, `src/experiments.py`, `src/figures.py`,
 `run_experiments.py`, and small fixes to `src/build_data.py` / `src/data_import.py`.
-They also helped write this README. The team reviewed the code and is responsible for the analysis and its
+They also helped write this README. The team reviewed and edited the code and is responsible for the analysis and its
 interpretation. All reported numbers are produced by the scripts above.
