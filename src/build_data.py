@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # repo root (this file lives in src/)
 DATA_DIR = ROOT / "data"
 IN_PATH = DATA_DIR / "player_stats_all.csv"
 
@@ -40,9 +40,9 @@ def build_table(df: pd.DataFrame) -> pd.DataFrame:
     return table
 
 """Random 80/10/10 train validation test split"""
-def data_split(table: pd.DataFrame) -> pd.DataFrame:
-    train, temp = train_test_split(table, test_size=0.2, random_state=SEED)
-    val, test = train_test_split(temp, test_size=0.5, random_state=SEED)
+def data_split(table: pd.DataFrame, seed: int = SEED) -> pd.DataFrame:
+    train, temp = train_test_split(table, test_size=0.2, random_state=seed)
+    val, test = train_test_split(temp, test_size=0.5, random_state=seed)
     table = table.copy()
 
     # makes a new column that has each row's identity as train, val, or test
