@@ -1,0 +1,11 @@
+model,player_name,position,season,recent_team,games,games_prev,prior_ppg,y_ppr_per_game,pred,residual,pred_three_year_avg
+ridge,Cooper Kupp,WR,2021,LA,17,15,14.05,25.85,13.26,-12.59,15.48
+ridge,Ronnie Brown,RB,2011,PHI,13,16,9.79,1.35,10.52,9.16,11.56
+ridge,Matt Asiata,RB,2015,MIN,15,15,12.95,2.89,11.93,9.04,12.95
+ridge,DeAndre Hopkins,WR,2017,HOU,15,16,12.34,20.65,12.42,-8.23,15.82
+ridge,Donovan Peoples-Jones,WR,2023,DET,12,17,9.83,2.38,10.28,7.91,9.13
+ridge,Jauan Jennings,WR,2024,SF,15,12,4.29,14.03,6.46,-7.57,5.26
+ridge,Greg Jennings,WR,2007,GB,13,14,9.01,16.69,9.50,-7.19,9.01
+ridge,LenDale White,RB,2009,TEN,13,16,10.74,2.82,9.88,7.07,8.39
+ridge,Roddy White,WR,2015,ATL,15,14,15.15,6.64,13.70,7.06,14.50
+ridge,Mike Bell,RB,2010,CLE,12,13,7.43,1.97,8.78,6.82,7.43

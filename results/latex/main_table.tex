@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Model & Val RMSE & Test RMSE & 95\% CI & Test MAE & Test bias & $\Delta$RMSE vs.\ 3-yr avg [95\% CI] \\
+\midrule
+Last season & 3.912 & 3.752 & [3.411, 4.107] & 3.007 & +0.411 & +0.096 [$-$0.137, +0.312] \\
+3-yr average & 3.730 & 3.656 & [3.322, 3.996] & 2.911 & +0.367 & --- \\
+\midrule
+Linear regression & 3.602 & 3.533 & [3.241, 3.853] & 2.884 & +0.532 & $-$0.123 [$-$0.363, +0.097] \\
+Linear regression + position & 3.608 & 3.544 & [3.252, 3.858] & 2.893 & +0.514 & $-$0.112 [$-$0.350, +0.104] \\
+Ridge & 3.591 & 3.575 & [3.279, 3.894] & 2.920 & +0.545 & $-$0.081 [$-$0.314, +0.137] \\
+Ridge + position & 3.594 & 3.594 & [3.297, 3.917] & 2.936 & +0.533 & $-$0.063 [$-$0.295, +0.153] \\
+Gradient boosting & 3.628 & 3.651 & [3.322, 4.010] & 2.987 & +0.486 & $-$0.005 [$-$0.267, +0.236] \\
+Gradient boosting + position & 3.624 & 3.647 & [3.309, 4.015] & 2.969 & +0.479 & $-$0.009 [$-$0.276, +0.235] \\
+Random forest & 3.621 & 3.670 & [3.356, 4.006] & 2.992 & +0.562 & +0.014 [$-$0.223, +0.235] \\
+Random forest + position & 3.612 & 3.671 & [3.353, 4.008] & 2.993 & +0.536 & +0.014 [$-$0.230, +0.237] \\
+\bottomrule
+\end{tabular}
+\caption{Main comparison on the primary random split (val/test $n=222$ each). RMSE, MAE and bias in PPR points per game; bias $=$ mean(pred $-$ actual). Hyperparameters tuned on validation only. CIs from a paired bootstrap over test rows (2000 replicates); $^*$ marks differences whose CI excludes zero.}
+\label{tab:main}
+\end{table*}

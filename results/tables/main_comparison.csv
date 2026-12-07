@@ -1,0 +1,11 @@
+model,display,val_n,val_rmse,val_mae,val_bias,test_n,test_rmse,test_mae,test_bias,params,reference,rmse_ci_lo,rmse_ci_hi,diff_vs_ref,diff_ci_lo,diff_ci_hi,p_beats_ref,significant
+last_season,Last season,222,3.9119,3.0424,0.4207,222,3.7522,3.0072,0.4110,{},three_year_avg,3.4112,4.1066,0.0960,-0.1370,0.3116,0.2020,False
+three_year_avg,3-yr average,222,3.7296,2.9379,0.2377,222,3.6561,2.9113,0.3669,{},three_year_avg,3.3219,3.9957,0.0000,0.0000,0.0000,0.0000,False
+linreg,Linear regression,222,3.6020,2.8045,0.3375,222,3.5333,2.8843,0.5323,{},three_year_avg,3.2405,3.8528,-0.1229,-0.3631,0.0968,0.8515,False
+linreg+pos,Linear regression + position,222,3.6084,2.8112,0.3365,222,3.5439,2.8925,0.5139,{},three_year_avg,3.2521,3.8578,-0.1122,-0.3502,0.1044,0.8325,False
+ridge,Ridge,222,3.5915,2.7988,0.3357,222,3.5754,2.9198,0.5445,"{""alpha"": 56.23413251903491}",three_year_avg,3.2789,3.8943,-0.0808,-0.3140,0.1374,0.7500,False
+ridge+pos,Ridge + position,222,3.5937,2.8011,0.3297,222,3.5935,2.9361,0.5333,"{""alpha"": 100.0}",three_year_avg,3.2973,3.9166,-0.0626,-0.2947,0.1525,0.7020,False
+hgb,Gradient boosting,222,3.6279,2.8470,0.3457,222,3.6513,2.9875,0.4864,"{""learning_rate"": 0.1, ""max_iter"": 100, ""max_leaf_nodes"": 7, ""min_samples_leaf"": 50}",three_year_avg,3.3223,4.0100,-0.0048,-0.2671,0.2358,0.5070,False
+hgb+pos,Gradient boosting + position,222,3.6238,2.8496,0.3518,222,3.6474,2.9687,0.4787,"{""learning_rate"": 0.1, ""max_iter"": 100, ""max_leaf_nodes"": 7, ""min_samples_leaf"": 50}",three_year_avg,3.3087,4.0147,-0.0088,-0.2762,0.2349,0.5260,False
+rf,Random forest,222,3.6209,2.8235,0.2910,222,3.6699,2.9923,0.5619,"{""max_features"": 0.33, ""min_samples_leaf"": 10}",three_year_avg,3.3557,4.0061,0.0138,-0.2229,0.2347,0.4445,False
+rf+pos,Random forest + position,222,3.6122,2.8129,0.3020,222,3.6706,2.9931,0.5364,"{""max_features"": 0.33, ""min_samples_leaf"": 10}",three_year_avg,3.3529,4.0081,0.0145,-0.2296,0.2368,0.4385,False

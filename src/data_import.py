@@ -5,8 +5,9 @@ import pandas as pd
 
 BASE = "https://github.com/nflverse/nflverse-data/releases/download/player_stats/"
 YEARS = range(2005, 2025)  
-RAW_DIR = Path("data/raw")
-OUT_PATH = Path("data/player_stats_all.csv")
+ROOT = Path(__file__).resolve().parent.parent  # repo root, so the script works from any cwd
+RAW_DIR = ROOT / "data" / "raw"
+OUT_PATH = ROOT / "data" / "player_stats_all.csv"
 
 
 """Columns for inputs, filtering, output/comparison"""
