@@ -1,11 +1,9 @@
 model,display,val_n,val_rmse,val_mae,val_bias,test_n,test_rmse,test_mae,test_bias,reference,rmse_ci_lo,rmse_ci_hi,diff_vs_ref,diff_ci_lo,diff_ci_hi,p_beats_ref,significant,random_split_test_rmse,random_split_rank,temporal_rank,temporal_selected_by_val
-last_season,Last season,227,3.5837,2.8305,-0.0824,398,3.4749,2.7547,0.0836,three_year_avg,3.2258,3.7309,-0.0370,-0.2229,0.1446,0.6535,False,3.7522,10,9,False
-three_year_avg,3-yr average,227,3.4136,2.6771,-0.2384,398,3.5119,2.7966,0.2475,three_year_avg,3.2683,3.7560,0.0000,0.0000,0.0000,0.0000,False,3.6561,7,10,False
+last_season,Last season,227,3.5837,2.8305,-0.0824,398,3.4749,2.7547,0.0836,three_year_avg,3.2258,3.7309,-0.0370,-0.2229,0.1446,0.6535,False,3.7522,8,7,False
+three_year_avg,3-yr average,227,3.4136,2.6771,-0.2384,398,3.5119,2.7966,0.2475,three_year_avg,3.2683,3.7560,0.0000,0.0000,0.0000,0.0000,False,3.6561,5,8,False
 linreg,Linear regression,227,3.3409,2.5950,-0.3580,398,3.2410,2.6064,0.0928,three_year_avg,3.0219,3.4550,-0.2709,-0.4552,-0.0851,0.9965,True,3.5333,1,3,False
 linreg+pos,Linear regression + position,227,3.3243,2.5798,-0.3434,398,3.2352,2.6046,0.1024,three_year_avg,3.0184,3.4476,-0.2767,-0.4610,-0.0938,0.9975,True,3.5439,2,1,False
 ridge,Ridge,227,3.3409,2.5950,-0.3580,398,3.2411,2.6064,0.0928,three_year_avg,3.0219,3.4550,-0.2709,-0.4552,-0.0851,0.9965,True,3.5754,3,4,False
 ridge+pos,Ridge + position,227,3.3243,2.5798,-0.3434,398,3.2352,2.6047,0.1024,three_year_avg,3.0184,3.4476,-0.2767,-0.4610,-0.0938,0.9975,True,3.5935,4,2,False
-hgb,Gradient boosting,227,3.3416,2.5994,-0.2625,398,3.3144,2.6884,0.2045,three_year_avg,3.1091,3.5261,-0.1975,-0.4007,0.0025,0.9725,False,3.6513,6,7,False
-hgb+pos,Gradient boosting + position,227,3.3333,2.5905,-0.2780,398,3.3211,2.6875,0.2102,three_year_avg,3.1156,3.5319,-0.1908,-0.3937,0.0118,0.9670,False,3.6474,5,8,False
-rf,Random forest,227,3.3345,2.5889,-0.3687,398,3.2777,2.6510,0.1143,three_year_avg,3.0758,3.4843,-0.2342,-0.4296,-0.0345,0.9925,True,3.6699,8,6,False
-rf+pos,Random forest + position,227,3.3217,2.5824,-0.3821,398,3.2696,2.6455,0.1029,three_year_avg,3.0675,3.4758,-0.2424,-0.4376,-0.0433,0.9940,True,3.6706,9,5,True
+rf,Random forest,227,3.3345,2.5889,-0.3687,398,3.2778,2.6510,0.1142,three_year_avg,3.0758,3.4843,-0.2341,-0.4296,-0.0345,0.9925,True,3.6699,6,6,False
+rf+pos,Random forest + position,227,3.3217,2.5824,-0.3821,398,3.2696,2.6455,0.1029,three_year_avg,3.0675,3.4758,-0.2424,-0.4376,-0.0433,0.9940,True,3.6706,7,5,True

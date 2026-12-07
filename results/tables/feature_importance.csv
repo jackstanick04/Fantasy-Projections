@@ -19,9 +19,9 @@ rf+pos,permutation_rmse_increase,rushing_yards,0.1446,0.0520
 rf+pos,permutation_rmse_increase,rushing_tds,0.0214,0.0194
 rf+pos,permutation_rmse_increase,carries,0.0650,0.0453
 rf+pos,permutation_rmse_increase,targets,0.0442,0.0221
-rf+pos,permutation_rmse_increase,receptions,0.3099,0.0536
-rf+pos,permutation_rmse_increase,receiving_yards,0.3901,0.0566
+rf+pos,permutation_rmse_increase,receptions,0.3100,0.0536
+rf+pos,permutation_rmse_increase,receiving_yards,0.3902,0.0566
 rf+pos,permutation_rmse_increase,receiving_tds,0.0403,0.0245
 rf+pos,permutation_rmse_increase,target_share,0.1195,0.0349
-rf+pos,permutation_rmse_increase,pos_RB,-0.0283,0.0108
+rf+pos,permutation_rmse_increase,pos_RB,-0.0284,0.0108
 rf+pos,permutation_rmse_increase,pos_TE,-0.0075,0.0113

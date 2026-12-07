@@ -1,0 +1,7 @@
+label,method,base_rate_mean,pr_auc_mean,roc_auc_mean,prec_at_20_mean,base_rate_sd,pr_auc_sd,roc_auc_sd,prec_at_20_sd,temporal_positives,temporal_base_rate,temporal_pr_auc,temporal_roc_auc,temporal_prec_at_20
+jump4,Base features,0.1342,0.2796,0.6979,0.295,0.0176,0.0491,0.0503,0.0798,49,0.1231,0.2255,0.7016,0.2
+jump4,Base + breakout features,0.1342,0.2718,0.7081,0.26,0.0176,0.0556,0.0668,0.081,49,0.1231,0.2474,0.71,0.25
+jump4,No model: lowest prior PPG,0.1342,0.2564,0.6762,0.27,0.0176,0.0496,0.0473,0.0789,49,0.1231,0.1946,0.6272,0.15
+top_tier,Base features,0.1338,0.1854,0.6,0.17,0.0212,0.053,0.0504,0.0919,43,0.108,0.1082,0.5349,0.0
+top_tier,Base + breakout features,0.1338,0.3581,0.8121,0.34,0.0212,0.0745,0.0358,0.0907,43,0.108,0.4228,0.88,0.55
+top_tier,No model: next man up (best finish outside tier),0.1338,0.3218,0.802,0.325,0.0212,0.0644,0.0254,0.0589,43,0.108,0.3462,0.8499,0.4

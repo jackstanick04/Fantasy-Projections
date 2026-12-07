@@ -56,7 +56,7 @@ CHANGE_LABELS = ["drop >5", "drop 2-5", "within 2", "rise 2-5", "rise >5"]
 DISPLAY = {
     "last_season": "Last season", "three_year_avg": "3-yr average",
     "linreg": "Linear regression", "ridge": "Ridge",
-    "hgb": "Gradient boosting", "rf": "Random forest",
+    "rf": "Random forest",
 }
 
 
@@ -450,7 +450,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    # The data are tiny, so OpenMP threading in HistGradientBoosting costs more
-    # than it saves (~8x slower). One thread gives identical predictions.
+    # The data are tiny, so OpenMP threading costs more than it saves.
+    # One thread gives identical predictions.
     with threadpool_limits(limits=1, user_api="openmp"):
         main()

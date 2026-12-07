@@ -10,7 +10,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.model_selection import ParameterGrid
 from sklearn.pipeline import Pipeline
@@ -43,17 +43,12 @@ FEATURE_SETS = {
 MODEL_SPECS = {
     "linreg": (lambda p: LinearRegression(), [{}]),
     "ridge":  (lambda p: Ridge(**p), [{"alpha": float(a)} for a in np.logspace(-2, 3, 21)]),
-    "hgb":    (lambda p: HistGradientBoostingRegressor(random_state=SEED, **p),
-               list(ParameterGrid({"learning_rate":    [0.03, 0.1],
-                                   "max_iter":         [100, 300],
-                                   "max_leaf_nodes":   [7, 15],
-                                   "min_samples_leaf": [20, 50]}))),
     "rf":     (lambda p: RandomForestRegressor(n_estimators=300, random_state=SEED, n_jobs=4, **p),
                list(ParameterGrid({"min_samples_leaf": [5, 10, 20],
                                    "max_features":     [0.33, 0.66, 1.0]}))),
 }
 LINEAR_MODELS = ("linreg", "ridge")
-TREE_MODELS   = ("hgb", "rf")
+TREE_MODELS   = ("rf",)
 
 
 def variant_name(model: str, use_position: bool) -> str:

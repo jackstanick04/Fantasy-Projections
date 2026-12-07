@@ -30,9 +30,9 @@ NEUTRAL, TEXT, TEXT2, GRID = "#9c9c9c", "#191919", "#666666", "#e6e6e6"
 POS_STYLE = {"RB": (C1, "o"), "WR": (C2, "s"), "TE": (C3, "^")}
 
 ORDER = ["last_season", "three_year_avg", "linreg", "linreg+pos", "ridge", "ridge+pos",
-         "hgb", "hgb+pos", "rf", "rf+pos"]
+         "rf", "rf+pos"]
 DISPLAY = {"last_season": "Last season", "three_year_avg": "3-yr average",
-           "linreg": "Linear reg.", "ridge": "Ridge", "hgb": "Grad. boosting", "rf": "Random forest"}
+           "linreg": "Linear reg.", "ridge": "Ridge", "rf": "Random forest"}
 BASELINES = {"last_season", "three_year_avg"}
 
 plt.rcParams.update({

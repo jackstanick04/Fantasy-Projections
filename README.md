@@ -47,16 +47,17 @@ This runs, in order:
 | 1 | `src/data_import.py` | `data/player_stats_all.csv` |
 | 2 | `src/build_data.py` | `data/model_table.csv`, `data/{train,val,test}.csv` |
 | 3 | `src/baseline.py` | `results/tables/baseline_results.csv`, `baseline_by_pos.csv` |
-| 4 | `src/experiments.py` | everything else in `results/` |
-| 5 | `src/figures.py` | `figures/` |
+| 4 | `src/experiments.py` | everything else in `results/` (except breakout tables) |
+| 5 | `src/breakout.py` | `results/tables/breakout_*.csv` |
+| 6 | `src/figures.py` | `figures/` |
 
 All randomness is seeded (`SEED = 0`); two consecutive runs produce byte-identical outputs.
 
 ## Methods in brief
 
 - **Baselines:** last season's PPG, and the mean of the last 1–3 available seasons with ≥12 games.
-- **Models** (`src/models.py`): linear regression, ridge, `HistGradientBoostingRegressor`,
-  random forest, each with and without the position one-hot. Linear models use
+- **Models** (`src/models.py`): linear regression, ridge and random forest, each with
+  and without the position one-hot. Linear models use
   standardized features. Models are fit on train only.
 - **Tuning protocol:** every hyperparameter (small grids in `src/models.py`) and every
   "best model" choice is made by **validation** RMSE. The test split is only scored
@@ -70,6 +71,17 @@ All randomness is seeded (`SEED = 0`); two consecutive runs produce byte-identic
 - **Ablations:** the best linear and best tree model (picked on validation) are retrained
   and retuned with target share and/or carries removed, and with rushing-only and
   receiving-only feature groups. The position setting is held fixed.
+
+- **Breakout experiment** (`src/breakout.py`): a separate yes/no question, since the
+  regression models never predict large jumps. Two labels: `jump4` (PPG rises 4+ from
+  *t−1* to *t*; 301 rows) and `top_tier` (top-24 RB/WR or top-12 TE finish in total PPR
+  points in *t* after finishing outside that tier in *t−1*; 283 rows). Logistic
+  regression with C tuned on validation PR-AUC, on two feature sets: the base features
+  (+ position) and base + breakout features from the raw nflverse files (prior PPG,
+  air-yards share, WOPR, RACR, yards per target/carry, EPA per game, *t−2*→*t−1* trends
+  in target share and PPG, prior positional finish). Scored by PR-AUC, ROC-AUC and
+  precision@20 on the same 10 random splits and the temporal holdout, next to a no-model
+  ranking (lowest prior PPG for `jump4`; best prior finish outside the tier for `top_tier`).
 
 ## Output files
 
@@ -92,6 +104,10 @@ All randomness is seeded (`SEED = 0`); two consecutive runs produce byte-identic
 | `feature_importance.csv` | Standardized ridge coefficients; permutation importance (test) for the best linear and best tree model |
 | `tuning_log.csv` | Validation RMSE for every hyperparameter configuration tried |
 | `baseline_results.csv`, `baseline_by_pos.csv` | Checkpoint baseline tables (from `baseline.py`) |
+| `breakout_summary.csv` | Breakout experiment: PR-AUC, ROC-AUC, precision@20 per label and method (mean ± SD over 10 splits, and temporal holdout) |
+| `breakout_per_split.csv` | The same, one row per split |
+| `breakout_coefficients.csv` | Standardized logistic coefficients of the extended model (temporal training data) |
+| `breakout_top20_temporal.csv` | The 20 highest-scored 2022–24 player-seasons for each label and model |
 
 `results/latex/`: `main_table.tex` and `ablation_table.tex` (booktabs; add
 `\usepackage{booktabs}` to the preamble). Main table uses `table*` (full width).
@@ -132,6 +148,7 @@ the temporal holdout, and the pooled 10-seed test rows. `figures.py` reads these
 
 AI tools (Claude Code) helped write the experiment code in this repository:
 `src/models.py`, `src/evaluation.py`, `src/experiments.py`, `src/figures.py`,
+`src/breakout.py` (written with Claude),
 `run_experiments.py`, and small fixes to `src/build_data.py` / `src/data_import.py`.
 They also helped write this README. The team reviewed the code and is responsible for the analysis and its
 interpretation. All reported numbers are produced by the scripts above.
