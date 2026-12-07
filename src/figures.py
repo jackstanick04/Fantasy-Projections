@@ -56,8 +56,9 @@ def bar_color(v: str) -> str:
 
 
 def save(fig, stem: str) -> None:
-    for ext in ("png", "pdf"):
-        fig.savefig(FIG_DIR / f"{stem}.{ext}", dpi=200)
+    fig.savefig(FIG_DIR / f"{stem}.png", dpi=200)
+    # No CreationDate, so reruns produce byte-identical PDFs
+    fig.savefig(FIG_DIR / f"{stem}.pdf", metadata={"CreationDate": None})
     plt.close(fig)
     print(f"  wrote figures/{stem}.png/.pdf")
 
