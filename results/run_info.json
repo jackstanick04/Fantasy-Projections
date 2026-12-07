@@ -1,0 +1,102 @@
+{
+  "selected_on_validation": {
+    "best_linear": "ridge",
+    "best_tree": "rf+pos",
+    "best_overall": "ridge"
+  },
+  "hyperparameters": {
+    "linreg": {},
+    "linreg+pos": {},
+    "ridge": {
+      "alpha": 56.23413251903491
+    },
+    "ridge+pos": {
+      "alpha": 100.0
+    },
+    "hgb": {
+      "learning_rate": 0.1,
+      "max_iter": 100,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 50
+    },
+    "hgb+pos": {
+      "learning_rate": 0.1,
+      "max_iter": 100,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 50
+    },
+    "rf": {
+      "max_features": 0.33,
+      "min_samples_leaf": 10
+    },
+    "rf+pos": {
+      "max_features": 0.33,
+      "min_samples_leaf": 10
+    }
+  },
+  "hyperparameters_temporal": {
+    "linreg": {},
+    "linreg+pos": {},
+    "ridge": {
+      "alpha": 0.01
+    },
+    "ridge+pos": {
+      "alpha": 0.01
+    },
+    "hgb": {
+      "learning_rate": 0.03,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20
+    },
+    "hgb+pos": {
+      "learning_rate": 0.03,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20
+    },
+    "rf": {
+      "max_features": 0.66,
+      "min_samples_leaf": 10
+    },
+    "rf+pos": {
+      "max_features": 0.66,
+      "min_samples_leaf": 10
+    }
+  },
+  "n_bootstrap": 2000,
+  "split_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "temporal_split": {
+    "train": [
+      2006,
+      2019
+    ],
+    "val": [
+      2020,
+      2021
+    ],
+    "test": [
+      2022,
+      2024
+    ]
+  },
+  "seed": 0,
+  "versions": {
+    "python": "3.12.5",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.10.9"
+  }
+}

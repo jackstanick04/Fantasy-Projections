@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Model & Features & Val & Test & $\Delta$ vs.\ all [95\% CI] \\
+\midrule
+Ridge & All features & 3.591 & 3.575 & --- \\
+ & $-$ target share, carries & 3.608 & 3.530 & $-$0.045 [$-$0.072, $-$0.016]$^*$ \\
+ & $-$ target share & 3.603 & 3.556 & $-$0.019 [$-$0.036, $-$0.002]$^*$ \\
+ & $-$ carries & 3.599 & 3.544 & $-$0.031 [$-$0.049, $-$0.013]$^*$ \\
+ & Rushing only & 4.720 & 4.759 & +1.184 [+0.845, +1.490]$^*$ \\
+ & Receiving only & 4.472 & 4.089 & +0.514 [+0.258, +0.799]$^*$ \\
+\midrule
+Random forest + position & All features & 3.612 & 3.671 & --- \\
+ & $-$ target share, carries & 3.633 & 3.709 & +0.038 [$-$0.043, +0.119] \\
+ & $-$ target share & 3.626 & 3.646 & $-$0.024 [$-$0.062, +0.011] \\
+ & $-$ carries & 3.621 & 3.693 & +0.023 [$-$0.024, +0.075] \\
+ & Rushing only & 4.471 & 4.386 & +0.715 [+0.403, +1.016]$^*$ \\
+ & Receiving only & 4.003 & 3.975 & +0.304 [+0.143, +0.491]$^*$ \\
+\bottomrule
+\end{tabular}
+\caption{Feature ablations (RMSE, PPR points per game). Each row is retrained and retuned on validation; the position setting is held fixed. $\Delta$ is test RMSE minus the all-features model, paired bootstrap CI; $^*$ = CI excludes zero.}
+\label{tab:ablation}
+\end{table}
